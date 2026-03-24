@@ -266,7 +266,7 @@ class Client:
             :class:`bool`
                 If the ping is successful, it returns True.
         """
-        if self._on_hold or self.websocket is None or not self.websocket.open:
+        if self._on_hold or self.websocket is None or not self.websocket.state.value == 1:
             raise ClientNotReadyError("The client is currently not ready to send or accept requests.")
         if not self._authorized:
             raise UnauthorizedError("Client is not authorized!")
@@ -284,7 +284,7 @@ class Client:
         return resp.get("success", False)
 
     async def _call_function(self, destination, object_identifier, func_name, *args, **kwargs) -> bool:
-        if self._on_hold or self.websocket is None or not self.websocket.open:
+        if self._on_hold or self.websocket is None or not self.websocket.state.value == 1:
             raise ClientNotReadyError("The client is currently not ready to send or accept requests.")
         if not self._authorized:
             raise UnauthorizedError("Client is not authorized!")
@@ -356,7 +356,7 @@ class Client:
             :class:`Any`
                 The data associated with the message.
         """
-        if self.websocket is not None and self.websocket.open:
+        if self.websocket is not None and self.websocket.state.value == 1:
             if self._on_hold:
                 raise ClientNotReadyError("The client is currently not ready to send or accept requests.")
             if not self._authorized:
@@ -414,7 +414,7 @@ class Client:
         --------
             :class:`None`
         """
-        if self.websocket is not None and self.websocket.open:
+        if self.websocket is not None and self.websocket.state.value == 1:
             if self._on_hold:
                 raise ClientNotReadyError("The client is currently not ready to send or accept requests.")
             if not self._authorized:
